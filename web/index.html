@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI 协作 ROI 账本</title>
+  <style>
+    :root{color-scheme:dark;--bg:#111315;--panel:#191c1f;--panel2:#202428;--line:#394149;--muted:#b7c0c8;--text:#f7f8f9;--blue:#83bdff;--green:#65d6a0;--red:#ff8a8a;--amber:#ffd071}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0}.app{min-height:100vh;display:grid;grid-template-columns:320px 1fr;grid-template-rows:auto 1fr}.side{background:#17191b;border-right:1px solid var(--line);padding:25px 22px;overflow:auto}.brand{display:flex;align-items:center;gap:12px;margin:0 0 25px}.logo{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#193658;color:#83bdff;font-size:22px}.brand h1{font-size:19px;margin:0}.brand small{display:block;color:var(--muted);font-size:13px}.side h2{font-size:19px;margin:15px 0 7px}.hint{color:var(--muted);font-size:14px;margin:0 0 17px}.field{margin:12px 0}.field label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:#d5d9dd;margin-bottom:5px}.field label span{color:var(--muted);font-size:13px}input,select,textarea{width:100%;background:#101214;border:1px solid #414a52;border-radius:9px;padding:11px 12px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue)}textarea{resize:vertical;min-height:54px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.primary{width:100%;border-radius:9px;padding:12px;background:#2879d0;color:#fff;font-weight:700;margin-top:8px}.primary:hover{background:#388be2}.subtle{background:transparent;color:var(--blue);padding:7px 0;font-size:14px}.divider{height:1px;background:var(--line);margin:22px 0}.main{padding:30px clamp(22px,4vw,64px);max-width:1500px;width:100%;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}.eyebrow{color:var(--muted);font-size:14px}.top h2{font-size:30px;margin:3px 0}.selectwrap{display:flex;gap:9px;align-items:center}.selectwrap select{width:auto;min-width:165px}.selectwrap button{background:var(--panel2);border:1px solid var(--line);width:44px;height:44px;border-radius:10px;font-size:22px;color:var(--blue)}.banner{padding:16px 18px;border:1px solid #294366;background:#152336;border-radius:12px;margin-bottom:18px;color:#d5e7fb;font-size:15px}.cards{display:grid;grid-template-columns:repeat(3,minmax(160px,1fr));gap:14px;margin-bottom:18px}.card,.box{background:var(--panel);border:1px solid var(--line);border-radius:14px}.card{padding:20px;min-height:142px}.card .label{color:#c6cdd3;font-size:15px}.card .value{font-size:32px;font-weight:750;letter-spacing:-.4px;margin:7px 0 3px}.card .foot{font-size:13px;color:var(--muted)}.green{color:var(--green)}.blue{color:#83bdff}.amber{color:var(--amber)}.red{color:var(--red)}.box{padding:21px 22px;margin-bottom:17px}.boxhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.boxhead h3{margin:0;font-size:20px}.boxhead span{color:var(--muted);font-size:13px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}th{text-align:left;color:var(--muted);font-weight:600;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:13px 9px;border-bottom:1px solid #292e32}tr:last-child td{border-bottom:0}.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#27313a;color:#d7e1e9;font-size:13px}.pill.good{background:#183629;color:#8ce0b3}.pill.bad{background:#3a2527;color:#ff9b9b}.pill.unknown{background:#383228;color:#f0d89e}.empty{padding:30px 10px;text-align:center;color:var(--muted);font-size:15px}.details{color:var(--muted);font-size:13px}.detailgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.detail{padding:14px;background:#141719;border-radius:10px}.detail b{display:block;font-size:16px;color:#e8edf0}.footnote{color:#b7c0c8;font-size:14px;line-height:1.75}.status{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#303940;padding:10px 16px;border-radius:9px;box-shadow:0 8px 24px #0007;display:none;z-index:5}.status.show{display:block}.check{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px}.check input{width:auto}.hidden{display:none!important}.simple-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.simple-mode{padding:18px;background:#141719;border:1px solid #343b40;border-radius:12px}.simple-mode h4{margin:0 0 10px;font-size:18px}.simple-mode .big{font-size:22px;font-weight:700}.simple-mode p{margin:5px 0;color:#c6cdd3;font-size:15px}.verdict{padding:17px 19px;border-radius:12px;margin-bottom:17px;font-size:18px;font-weight:700;background:#342b1b;border:1px solid #68552b;color:#ffe0a0}.verdict.ok{background:#183629;border-color:#28593f;color:#a5edc4}.advanced summary{cursor:pointer;color:var(--blue);font-size:16px;font-weight:650;padding:5px 0}.advanced[open]>summary{margin-bottom:14px}
+    @media(max-width:900px){.app{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--line);padding:18px}.main{padding:20px 16px}.cards,.simple-grid{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start}.detailgrid{grid-template-columns:1fr 1fr}}
+    @media(max-width:480px){.grid2{grid-template-columns:1fr 1fr}.cards{gap:8px}.card{padding:12px}.card .value{font-size:21px}.top h2{font-size:19px}.detailgrid{grid-template-columns:1fr}}
+  </style>
+  <style>
+    .global-import{grid-column:1/-1;display:grid;grid-template-columns:minmax(260px,390px) 1fr;align-items:center;gap:26px;padding:16px 24px;background:#191c1f;border-bottom:1px solid #3a4146;box-shadow:0 5px 18px #0004}.import-stack{display:grid;gap:9px}.import-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;background:#f2b84b;color:#17130b;border:1px solid #ffd577;border-radius:10px;padding:12px 18px;font-size:17px;font-weight:800;box-shadow:0 3px 14px #e9a82a35}.import-btn:hover{background:#ffd06b;transform:translateY(-1px)}.import-btn .count{background:#211b11;color:#ffd77f;border-radius:20px;padding:2px 9px;font-size:13px}.import-task{margin:0}.import-task label{font-weight:700;color:#e1e5e8}.import-guide{font-size:13px;line-height:1.7;color:#c3cbd1;max-width:650px}.import-guide strong{color:#f3c465}.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}.dialog-content{margin-top:7px}.dialog-content summary{color:var(--blue);cursor:pointer;font-size:11px}.dialog-content pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 inherit;background:#101214;padding:10px;border-radius:7px;max-height:240px;overflow:auto}.conversation-body{white-space:pre-wrap;overflow-wrap:anywhere;max-width:500px;max-height:240px;overflow:auto;font-size:11px;color:#d1d7dc}
+    dialog{width:min(900px,94vw);max-height:88vh;border:1px solid #424a50;border-radius:16px;background:#191c1f;color:var(--text);padding:22px;box-shadow:0 20px 80px #000b}dialog::backdrop{background:#000a}.import-head{display:flex;justify-content:space-between;align-items:center;gap:15px}.import-head h2{margin:0;font-size:21px}.import-head button{width:38px;height:38px;border-radius:9px;background:#292e33;color:white;font-size:20px}.history-tools{display:flex;gap:10px;align-items:center;margin:16px 0}.history-tools input{flex:1}.history-tools button,.history-foot button{border-radius:8px;padding:9px 13px;background:#2a3035;color:white}.history-list{max-height:52vh;overflow:auto;display:grid;gap:8px}.history-row{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;padding:12px;border:1px solid #343b41;border-radius:10px;background:#141719}.history-row:hover{border-color:#5587b7}.history-row input{width:17px;height:17px;margin:3px 0;accent-color:#f2b84b}.history-title{font-weight:700}.history-meta,.history-preview{font-size:12px;color:#aab3bb}.history-preview{margin-top:5px;white-space:pre-wrap;overflow-wrap:anywhere}.history-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px}.history-foot .primary{width:auto;margin:0;padding:10px 22px;background:#f2b84b;color:#17130b}.history-empty{padding:25px;text-align:center;color:var(--muted)}
+    @media(max-width:900px){.global-import{grid-template-columns:minmax(220px,330px) 1fr;padding:12px 16px;gap:16px}}
+    @media(max-width:620px){.global-import{grid-template-columns:1fr;gap:8px}.import-guide{font-size:12px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <section class="global-import"><div class="import-stack"><button class="import-btn" id="openImport">⇩ 导入以前的 Codex 任务 <span class="count" id="importCount">0</span></button></div><div class="import-guide">选择以前做过的对话，账本会自动整理任务、回复和可读取的 Token。内容只在这台电脑上处理。</div></section>
+  <aside class="side">
+    <div class="brand"><div class="logo">↗</div><div><h1>AI 协作 ROI 账本</h1><small>本地运行 · 数据保存在本机</small></div></div>
+    <h2>现在的记录状态</h2><div class="detail"><b id="trackerState">正在检查</b><div class="footnote" id="trackerApp">检测 Codex 和常见编辑器前台活动</div></div>
+    <p class="footnote">正在使用 Codex 或支持的编辑器时记录操作时间。Codex 回复完成后 5 分钟内，也会在其他软件里估算查看时间。无法关联到任务时会单独提示，不会猜归属。</p>
+    <details class="footnote"><summary>隐私、本机数据与清理</summary><p>活动计时只读取前台应用进程名与系统空闲时长，不读取屏幕、窗口标题或输入内容。Codex 历史只在本机搜索；只有点击导入后，所选对话才写入账本，不会上传。</p><p>数据位于 <code>%LOCALAPPDATA%\Programs\AI 协作 ROI 账本\data</code>。<code>interactive.jsonl</code> 保存账本记录，<code>codex_conversations.jsonl</code> 保存导入缓存，<code>activity.jsonl</code> 保存活动时段。删除文件会永久移除对应记录；删除账本记录也会删除运行数据。此操作不影响 Codex 自己保存的历史。</p></details>
+  </aside>
+  <main class="main">
+    <div class="top"><div><div class="eyebrow">任务表现概览</div><h2 id="pageTitle">数据报告</h2></div><div class="top-actions"><div class="selectwrap"><select id="sourceSelect"><option value="mine">我的账本</option><option value="demo">合成示例</option></select><select id="taskFilter"><option value="">全部任务</option></select><button id="refresh" title="刷新报告">↻</button><button id="closePage" title="关闭当前页面；账本服务继续运行">×</button></div></div></div>
+    <div class="banner" id="banner">这里先看时间和返工记录。缺少数据时会说明原因，不会猜测结果。</div>
+    <div class="banner" id="unassignedBanner" hidden></div>
+    <div class="verdict" id="verdict">正在汇总已记录的数据…</div>
+    <section class="cards" id="kpis"></section>
+    <section class="box"><div class="boxhead"><h3>人工时间怎么算？</h3><span>这是计时，不是评分</span></div><div class="simple-grid"><div class="simple-mode"><h4>1. 操作时间</h4><p>在 Codex 或编辑器前台，系统检测到近期操作时，累计为“记录到的操作时间”。它只覆盖采集到的片段，不能当作任务总投入。</p></div><div class="simple-mode"><h4>2. 查看结果时间</h4><p>Codex 回复完成后 5 分钟内，在 Codex 或其他软件前台、暂时没有操作的时段，会单独作为“查看估算”。这是估算，不保证全是阅读。</p></div><div class="simple-mode"><h4>3. 人工价值（可选）</h4><p>设置时薪后才换算金额：记录到的操作时间加查看估算，再乘以每小时价值。留空只显示时间。</p></div><div class="simple-mode"><h4>没有记录时</h4><p>系统无法确认软件活动或无法关联任务，就显示“暂无记录”或单列“未关联”，不补猜，也不计入任务比较。</p></div></div></section>
+    <section class="box"><div class="boxhead"><h3>单 Agent 和多 Agent</h3><span>只展示已有记录</span></div><div class="simple-grid" id="simpleComparison"></div><div id="empty" class="empty hidden">还没有可比较的记录。导入 Codex 对话后会显示在这里。</div></section>
+    <details class="box advanced"><summary>查看详细数据和每次运行记录</summary><div class="boxhead"><h3>数据明细</h3><span>信息不足时留空或显示未知</span></div><div class="tablewrap"><table><thead><tr><th>模式</th><th>运行数</th><th>质量状态</th><th>记录到的操作（非总量）</th><th>查看估算</th><th>中断 / 恢复操作</th><th>人工时间价值</th><th>Token 输入/输出</th><th>API 费用</th><th>返工 / 微调</th></tr></thead><tbody id="comparison"></tbody></table></div><div class="divider"></div><div class="boxhead"><h3>逐次记录</h3><span id="runCount"></span></div><div class="tablewrap"><table><thead><tr><th>任务 / 运行</th><th>模式</th><th>Token 输入/输出</th><th>记录到的操作（非总量）</th><th>查看估算</th><th>中断 / 恢复操作</th><th>人工时间价值</th><th>质量</th><th>返工观察</th><th>API 费用</th></tr></thead><tbody id="runs"></tbody></table></div><div class="divider"></div><h3>可选时间估值</h3><p class="footnote">留空时只显示时间。</p><div class="grid2"><div class="field"><label for="hourlyRate">每小时人工价值 <span>可选</span></label><input id="hourlyRate" type="number" min="0.01" step="1" placeholder="留空则不估算金额"></div><div class="field"><label>&nbsp;</label><button class="primary" id="saveRate">保存</button></div></div><p class="footnote" id="hourlyText">不设置时薪只显示时间；没有可靠账单时费用未知。</p></details>
+  </main>
+</div><dialog id="importDialog"><div class="import-head"><div><h2>导入 Codex 历史对话</h2><div class="details">搜索时只在本机读取历史；导入会把所选对话的用户提示、Agent 回复及可读 Token 写入本机账本记录，不会上传。只选择需要记账的会话。</div></div><button id="closeImport" aria-label="关闭">×</button></div><div class="history-tools"><input id="historySearch" type="search" placeholder="搜索任务标题、工作目录或对话内容"><button id="selectVisible">选择当前结果</button><button id="clearSelection">清空选择</button></div><div class="history-list" id="historyList"></div><div class="history-foot"><span id="historySelected">已选 0 段</span><button class="primary" id="importSelected">导入所选对话</button></div></dialog><div class="status" id="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+let state={tasks:[],runs:[],config:{}},readOnly=false,conversations=[],ledgerTasks=[];
+const names={human:'人工',single_agent:'单 Agent',multi_agent:'多 Agent'};
+const fmt=(v,d=1)=>v==null?'—':Number(v).toFixed(d);
+const median=a=>{a=a.filter(Number.isFinite).sort((x,y)=>x-y);return a.length?(a.length%2?a[(a.length-1)/2]:(a[a.length/2-1]+a[a.length/2])/2):null};
+const sumField=(a,key)=>{const v=a.map(r=>r[key]).filter(Number.isFinite);return v.length?v.reduce((x,y)=>x+y,0):null};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg){const n=$('status');n.textContent=msg;n.classList.add('show');setTimeout(()=>n.classList.remove('show'),2600)}
+async function load(){
+ readOnly=$('sourceSelect').value==='demo';$('pageTitle').textContent=readOnly?'合成示例报告':'数据报告';
+ $('banner').textContent=readOnly?'以下是示例数据，只用于展示页面，不代表真实记录。':'只展示已经读到的记录；空白代表目前没有可靠数据。';
+ try{const r=await fetch('/api/state'+(readOnly?'?source=demo':''));state=await r.json();if(!r.ok)throw Error(state.error);render();await loadConversations();await refreshActivity()}
+ catch(e){toast('读取报告失败：'+e.message)}
+}
+function render(){
+ const cfg=state.config||{},tasks=state.tasks||[],sel=$('taskFilter'),selected=sel.value,availableTasks=tasks;
+ sel.innerHTML='<option value="">全部任务</option>'+availableTasks.map(t=>'<option value="'+esc(t.task_id)+'">'+esc(t.category||'待归类')+' · '+esc(t.name)+'</option>').join('');
+ if(availableTasks.some(t=>t.task_id===selected))sel.value=selected;
+ const taskId=sel.value,runs=(state.runs||[]).filter(r=>!taskId||r.task_id===taskId),aiRuns=runs.filter(r=>r.mode!=='human');
+ const activityCoverage=aiRuns.filter(r=>r.activity_observed).length,reviewCoverage=aiRuns.filter(r=>Number.isFinite(r.review_minutes_estimated)).length;
+ const sumKnown=key=>{const vals=aiRuns.map(r=>r[key]).filter(Number.isFinite);return vals.length?vals.reduce((a,b)=>a+b,0):null};
+ const active=sumKnown('human_active_minutes'),review=sumKnown('review_minutes_estimated'),tokensIn=sumKnown('tokens_in'),tokensOut=sumKnown('tokens_out');
+ const costs=aiRuns.map(r=>r.cost).filter(Number.isFinite),costText=costs.length?fmt(costs.reduce((a,b)=>a+b,0),4)+' '+(cfg.currency||'CNY'):'未知';
+ const rework=aiRuns.filter(r=>r.rework_kind==='rework').length,tweaks=aiRuns.filter(r=>r.rework_kind==='fine_tune').length,unclear=aiRuns.filter(r=>r.rework_kind==='unknown').length;
+ const unassigned=state.unassigned_activity||{},unassignedOp=unassigned.human_active||{},unassignedReview=unassigned.review_estimate||{};
+ const unassignedParts=[];
+ if(unassignedOp.seconds)unassignedParts.push('操作活动 '+fmt(unassignedOp.seconds/60)+' 分（'+unassignedOp.segments+' 段）');
+ if(unassignedReview.seconds)unassignedParts.push('查看估算 '+fmt(unassignedReview.seconds/60)+' 分（'+unassignedReview.segments+' 段）');
+ $('unassignedBanner').hidden=!unassignedParts.length;
+ $('unassignedBanner').textContent=unassignedParts.length?'未关联活动（不计入任何任务）：'+unassignedParts.join('；')+'。可能由会话关联信息缺失造成。':'';
+ $('kpis').innerHTML=[
+  card('已记录操作时间',active==null?'暂无记录':fmt(active)+' 分',activityCoverage+'/'+aiRuns.length+' 次运行有活动记录；这是记录到的部分，不代表任务总投入','blue'),
+  card('查看结果估算',review==null||review===0?'暂无估算':fmt(review)+' 分',reviewCoverage+'/'+aiRuns.length+' 次运行有估算记录；不等于确认阅读','green'),
+  card('后续修改信号',rework+' 次返工 · '+tweaks+' 次微调'+(unclear?' · '+unclear+' 次无法判断':''),'逐次记录含对话依据；未观察到修改不代表质量合格','amber')
+ ].join('');
+ $('verdict').classList.remove('ok');
+ $('verdict').textContent=readOnly?'这是示例数据，不能用于判断。':(taskId?'本任务活动记录覆盖 '+activityCoverage+' / '+aiRuns.length+' 次运行。':'当前筛选活动记录覆盖 '+activityCoverage+' / '+aiRuns.length+' 次运行。')+' 显示的是已记录部分，不能据此判断单 Agent 或多 Agent 哪种更划算。';
+ $('simpleComparison').innerHTML=['single_agent','multi_agent'].map(m=>{
+  const a=runs.filter(r=>r.mode===m),op=median(a.map(r=>r.human_active_minutes)),rv=median(a.map(r=>r.review_minutes_estimated)),rw=a.filter(r=>r.rework_kind==='rework').length,ft=a.filter(r=>r.rework_kind==='fine_tune').length;
+  const activityN=a.filter(r=>r.activity_observed).length,reviewN=a.filter(r=>Number.isFinite(r.review_minutes_estimated)).length;
+  return '<article class="simple-mode"><h4>'+names[m]+'</h4><div class="big">'+(a.length?a.length+' 次运行':'暂无记录')+'</div><p>已记录操作：'+(op==null?'暂无记录':fmt(op)+' 分')+'（'+activityN+'/'+a.length+' 次有记录；非任务总时间）</p><p>查看结果：'+(rv==null||rv===0?'暂无估算':fmt(rv)+' 分（估算）')+'（'+reviewN+'/'+a.length+' 次有记录）</p><p>后续修改：'+(a.length?rw+' 次返工，'+ft+' 次微调'+(a.filter(r=>r.rework_kind==='unknown').length?'，'+a.filter(r=>r.rework_kind==='unknown').length+' 次无法判断':''):'暂无记录')+'</p></article>'
+ }).join('');
+ $('comparison').innerHTML=['single_agent','multi_agent','human'].map(m=>{
+  const a=runs.filter(r=>r.mode===m);if(!a.length)return '';
+  const unknown=a.filter(r=>r.score==null).length,passed=a.filter(r=>r.passed===true).length,failed=a.filter(r=>r.passed===false).length;
+  const op=median(a.map(r=>r.human_active_minutes).filter(Number.isFinite)),rv=median(a.map(r=>r.review_minutes_estimated).filter(Number.isFinite)),hv=median(a.map(r=>r.human_cost).filter(Number.isFinite));
+  const ti=a.map(r=>r.tokens_in).filter(Number.isFinite),to=a.map(r=>r.tokens_out).filter(Number.isFinite),c=a.map(r=>r.cost).filter(Number.isFinite);
+  const rw=a.filter(r=>r.rework_kind==='rework').length,ft=a.filter(r=>r.rework_kind==='fine_tune').length,activeN=a.filter(r=>r.activity_observed).length,reviewN=a.filter(r=>Number.isFinite(r.review_minutes_estimated)).length;
+  const interruptionCount=a.reduce((n,r)=>n+(r.interruption_count||0),0),recovery=sumField(a,'recovery_operation_minutes');
+  return '<tr><td><b>'+names[m]+'</b></td><td>'+a.length+'</td><td>'+passed+' 通过 · '+failed+' 未通过 · '+unknown+' 未评分</td><td>'+fmt(op)+' 分（'+activeN+'/'+a.length+' 次）</td><td>'+fmt(rv)+' 分（'+reviewN+'/'+a.length+' 次）</td><td>'+interruptionCount+' 次 / '+fmt(recovery)+' 分</td><td>'+(hv==null?'未设置':fmt(hv,2)+' '+(cfg.currency||'CNY'))+'</td><td>'+(ti.length?ti.reduce((x,y)=>x+y,0):'未知')+' / '+(to.length?to.reduce((x,y)=>x+y,0):'未知')+'</td><td>'+(c.length?fmt(c.reduce((x,y)=>x+y,0),4)+' '+(cfg.currency||'CNY'):'未知')+'</td><td>'+rw+' / '+ft+'</td></tr>'
+ }).join('');
+ $('empty').classList.toggle('hidden',runs.length>0);$('comparison').parentElement.classList.toggle('hidden',runs.length===0);
+ $('runs').innerHTML=runs.slice().reverse().map(r=>{
+  const quality=r.score==null?'<span class="pill unknown">未评分</span>':'<span class="pill '+(r.passed?'good':r.passed===false?'bad':'unknown')+'">'+r.score+'/5</span>';
+  const tokens=(r.tokens_in==null?'未知':r.tokens_in)+' / '+(r.tokens_out==null?'未知':r.tokens_out),fee=r.cost==null?'未知':fmt(r.cost,4)+' '+(r.currency||cfg.currency||'CNY');
+  const dialog=r.prompt_text!=null?'<details class="dialog-content"><summary>展开用户 ↔ Agent 对话</summary><b>用户</b><pre>'+esc(r.prompt_text)+'</pre><b>Agent</b><pre>'+esc(r.output_text||'')+'</pre></details>':'';
+  const evidence=r.rework_evidence?'<details><summary>查看对话依据</summary><small>'+esc(r.rework_evidence)+'</small></details>':'';
+  return '<tr><td><b>'+esc(r.task_name||r.task_id)+'</b><br><span class="details">'+esc(r.run_id)+'</span>'+dialog+'</td><td>'+esc(names[r.mode]||r.mode)+'</td><td>'+tokens+'</td><td>'+fmt(r.human_active_minutes)+' 分（记录到）</td><td>'+fmt(r.review_minutes_estimated)+' 分（估算）</td><td>'+(r.interruption_count||0)+' 次 / '+fmt(r.recovery_operation_minutes)+' 分</td><td>'+(r.human_cost==null?'未设置':fmt(r.human_cost,2)+' '+(cfg.currency||'CNY'))+'</td><td>'+quality+'</td><td>'+esc(r.rework_status||'尚未评估')+evidence+'</td><td>'+fee+'</td></tr>'
+ }).join('');
+ $('runCount').textContent=runs.length+' 条记录';$('hourlyRate').value=cfg.hourly_value==null?'':cfg.hourly_value;
+ $('hourlyText').textContent=cfg.hourly_value==null?'未设置时薪：只显示时间。没有人工基线时不推断净节省或净收益。':'时间价值按 '+cfg.hourly_value+' '+(cfg.currency||'CNY')+'/小时计算；没有人工基线时不推断净节省或净收益。';
+}
+function card(label,value,foot,color){return '<div class="card"><div class="label">'+label+'</div><div class="value '+color+'">'+value+'</div><div class="foot">'+foot+'</div></div>'}
+async function refreshActivity(){
+ try{const r=await fetch('/api/activity'),x=await r.json();if(!r.ok)throw Error(x.error);const t=x.tracker||{};
+  if(!t.supported){$('trackerState').textContent='当前系统不支持自动活动采集';$('trackerApp').textContent='需要 Windows 桌面会话';return}
+  if(!t.enabled){$('trackerState').textContent='活动采集未启动';$('trackerApp').textContent=t.error||'重启账本窗口后会自动检测';return}
+  if(t.category==='human_active'){$('trackerState').textContent=t.session_id?'正在记录操作时间':'正在记录，但尚未关联到任务';$('trackerApp').textContent='当前应用：'+(t.app||'Codex/编辑器')+(t.session_id?'':'；归属未确认，不计入任务比较')}
+  else if(t.category==='review_estimate'){$('trackerState').textContent=t.session_id?'正在估算结果查看时间':'结果查看估算未关联任务';$('trackerApp').textContent='当前应用：Codex · 独立估算'+(t.session_id?'':'；归属未确认')}
+  else if(t.app){$('trackerState').textContent='检测到 '+t.app+' · 空闲';$('trackerApp').textContent='空闲时段暂停累计'}
+  else{$('trackerState').textContent='等待 Codex 或编辑器活动';$('trackerApp').textContent=t.foreground_process?'当前前台进程未纳入采集：'+t.foreground_process:'当前没有可识别的前台窗口；最小化或锁屏期间暂停采集'}
+  if(t.error){$('trackerState').textContent='活动采集受限';$('trackerApp').textContent=t.error}
+ }catch(e){$('trackerState').textContent='暂时无法读取采集状态';$('trackerApp').textContent=e.message}
+}
+async function loadConversations(){
+ try{const r=await fetch('/api/conversations'),x=await r.json();if(!r.ok)throw Error(x.error);conversations=x.conversations||[];ledgerTasks=x.tasks||[];$('importCount').textContent=conversations.filter(c=>!c.imported).length;renderHistory();if(readOnly)render()}
+ catch(e){toast('读取对话失败：'+e.message)}
+}
+function renderHistory(){
+ const q=$('historySearch').value.trim().toLowerCase(),filtered=conversations.filter(c=>[c.title,c.workspace,c.preview,c.search_text].join(' ').toLowerCase().includes(q));
+ $('historyList').innerHTML=filtered.length?filtered.map(c=>'<label class="history-row"><input type="checkbox" value="'+esc(c.session_id)+'" '+(c.imported?'disabled':'')+'><span><span class="history-title">'+esc(c.title||'Codex 对话')+(c.imported?'　<span class="pill good">已全部导入</span>':'')+'</span><div class="history-meta">'+esc(c.started_at||'时间未知')+' · '+c.turn_count+' 轮 · '+esc(c.workspace||'工作目录未知')+' · 已导入 '+(c.imported_count||0)+' 轮</div><div class="history-preview">'+esc(c.preview||'')+'</div></span></label>').join(''):'<div class="history-empty">没有匹配的 Codex 历史对话</div>';
+ document.querySelectorAll('#historyList input[type=checkbox]').forEach(x=>x.onchange=updateSelected);updateSelected()
+}
+function updateSelected(){const n=document.querySelectorAll('#historyList input[type=checkbox]:checked').length;$('historySelected').textContent='已选 '+n+' 段';$('importSelected').disabled=n===0;$('importSelected').style.opacity=n===0?'.5':'1'}
+async function importSelected(){
+ try{const session_ids=[...document.querySelectorAll('#historyList input[type=checkbox]:checked')].map(x=>x.value);if(!session_ids.length)throw Error('请先选择要导入的对话');
+  const r=await fetch('/api/import-conversation',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_ids})});
+  const x=await r.json();if(!r.ok)throw Error(x.error);state=x;$('sourceSelect').value='mine';readOnly=false;render();await loadConversations();$('importDialog').close();toast(x.message)
+ }catch(e){toast(e.message)}
+}
+$('sourceSelect').onchange=load;$('refresh').onclick=load;$('taskFilter').onchange=render;
+$('closePage').onclick=()=>{window.location.href='about:blank'};
+$('openImport').onclick=()=>{$('historySearch').value='';renderHistory();$('importDialog').showModal()};
+$('closeImport').onclick=()=>$('importDialog').close();$('historySearch').oninput=renderHistory;
+$('selectVisible').onclick=()=>{document.querySelectorAll('#historyList input[type=checkbox]:not(:disabled)').forEach(x=>x.checked=true);updateSelected()};
+$('clearSelection').onclick=()=>{document.querySelectorAll('#historyList input[type=checkbox]').forEach(x=>x.checked=false);updateSelected()};
+$('importSelected').onclick=importSelected;
+$('saveRate').onclick=async()=>{try{const raw=$('hourlyRate').value,r=await fetch('/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({hourly_value:raw===''?null:Number(raw)})});const x=await r.json();if(!r.ok)throw Error(x.error);state=x;render();toast(x.message)}catch(e){toast(e.message)}};
+setInterval(refreshActivity,5000);load();
+</script>
+</body></html>

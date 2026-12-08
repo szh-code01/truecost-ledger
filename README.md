@@ -1,51 +1,38 @@
 # TrueCost Ledger · 真账
 
-### 看清 AI Agent 到底有没有帮你省钱、省时间。
+**Token 便宜，不等于任务划算。**
 
-Token 花得少，不代表任务做得值。**真账把质量、人工检查、返工和费用放在一起算**，帮你判断单 Agent、多 Agent 是否真的划算。
+真账记录 AI 任务里**采集到的人工操作、结果查看估算、后续修改证据、Token 和可靠账单**，并把缺失的数据明确标成未知。它帮助开发者看清 AI 协作的真实投入；数据不完整时，不给 ROI 结论。
 
-**导入 Codex 对话 → 记录任务结果 → 查看 ROI 报告**  
-本地运行 · 数据留在自己的电脑 · 不用复制粘贴对话
+> **差异化：不拿 Token 代替 ROI，也不把“没记录到”说成“没有发生”。**
+
+本地运行 · Codex 历史可选导入 · 数据留在自己的电脑
 
 ## 立即体验
 
-需要 Python 3.11+。克隆项目后，在目录中运行：
+需要 Python 3.11 或更新版本。
 
 ```bash
 python -m roiledger demo
-```
-
-查看生成的示例报告：`reports/demo.md`
-
-启动本地账本网页：
-
-```bash
 python -m roiledger serve
 ```
 
-打开 <http://127.0.0.1:8765/>。Windows 用户也可以双击 `启动账本窗口.bat`。
+打开 <http://127.0.0.1:8765/>。Windows 用户也可以双击 `启动账本窗口.bat`；首次安装桌面快捷方式可运行 `安装稳定窗口.bat`。
 
-## 它能帮你看什么
+## 你能看清什么
 
-- **质量达标后才算节省**：没通过质量线的运行不计为成功节省。
-- **把人工时间算进去**：比较人工基线与 Agent 运行中的实际人工投入。
-- **对比单 Agent 和多 Agent**：查看费用、质量、耗时和交接失败。
-- **直接导入 Codex 对话**：项目会话完成工作后，在网页点击醒目的“导入对话”即可。
-- **生成可复核报告**：数据保存在本机 JSONL 文件，可生成 Markdown 报告。
+- **时间记录覆盖率**：显示多少次运行采集到活动；只称“记录到的时间”，不冒充任务总投入。无法关联任务的活动会单独列出。
+- **返工有据可查**：区分返工、微调与无法判断，并保留触发分类的对话片段。
+- **质量不靠猜**：没有验收或评分证据时，质量保持“未评分”。没有观察到修改，也不代表结果达标。
+- **费用不靠 Token 推算**：没有关联到任务的可靠账单凭据时，费用显示“未知”。
+- **本机处理**：Codex 历史由你主动选择导入；不读取屏幕、窗口标题或输入内容，不上传账本数据。
 
-## 怎么计算
+## 当前边界
 
-```text
-净节省时间 = 人工基线中位数 − Agent 运行的实际人工分钟
-净收益 = 净节省时间 ÷ 60 × 人工时间估值 − AI/外部费用
-```
+这是一个早期 Windows Demo，适合试用和检查记录，不适合据此下 ROI 结论。前台活动是采集到的片段；查看时间是短时闲置前台估算，可能包含停顿；返工识别使用对话规则，可能误判或漏判。当前未接入逐任务账单，费用保持未知。多 Agent 自动调度与可靠的质量验收证据尚未实现。
 
-实际人工时间包括准备、提示、检查、介入和返工。质量、费用或人工时间未知时，不会猜数补齐。演示报告使用合成数据，不代表真实测量结果。
-
-## 当前版本
-
-早期 Demo：已支持本地账本、Codex 对话导入、人工/单 Agent/多 Agent 记录和 ROI 报告；自动重写率分析、多 Agent 自动调度尚未实现。
+先验证账本能否稳定、可复核地记录，再考虑比较 Agent 模式。
 
 ## English
 
-**Find out whether AI agents actually save time and money.** TrueCost Ledger compares quality, human review and rework effort, costs, and handoff outcomes—not just tokens. It runs locally, imports Codex conversations, and generates auditable ROI reports. Early demo; automated rewrite analysis and multi-agent orchestration are not implemented yet.
+**Tokens are not ROI.** TrueCost Ledger records observed human activity, estimated review time, evidence of follow-up changes, token usage, and verified costs. Missing evidence stays unknown. It runs locally and imports Codex history only when you choose.

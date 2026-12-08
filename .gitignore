@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+data/*.jsonl
+data/*.lock
+!data/demo.jsonl
+reports/*.md
+!reports/demo.md
+logs/
+!.gitkeep
